@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Calendar</title>
+    <style>
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f9fa;
+        margin: 0;
+      }
+      #calendar-container {
+        background: #fff;
+        padding: 32px 40px 40px 40px;
+        border-radius: 18px;
+        box-shadow: 0 4px 32px rgba(0,0,0,0.10);
+        text-align: center;
+      }
+      #calendar-container h2 {
+        margin-bottom: 24px;
+        font-size: 2.2rem;
+        letter-spacing: 2px;
+      }
+      table {
+        border-collapse: collapse;
+        margin: 0 auto;
+        font-size: 1.5rem;
+      }
+      th, td {
+        border: 2px solid #b0b0b0;
+        width: 64px;
+        height: 64px;
+        text-align: center;
+        vertical-align: middle;
+        transition: background 0.2s;
+      }
+      th {
+        background: #e9ecef;
+        font-weight: bold;
+      }
+      td {
+        background: #f6f6f6;
+      }
+      td.today {
+        background: #007bff;
+        color: #fff;
+        font-weight: bold;
+        box-shadow: 0 0 0 2px #0056b3 inset;
+      }
+    </style>
+</head>
+<body>
+    <script>
+
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const today = now.getDate();
+
+      const monthNames = [
+          "January", "February", "March", "April", "May", "June",
+          "July", "August", "September", "October", "November", "December"
+      ];
+      const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+      const container = document.createElement('div');
+      container.id = 'calendar-container';
+
+      const header = document.createElement('h1');
+      header.textContent = `${monthNames[month]} ${year}`;
+      container.appendChild(header);
+
+      const table = document.createElement('table');
+
+      const thead = document.createElement('thead');
+      const trHead = document.createElement('tr');
+
+      for (let day of dayNames) {
+          const th = document.createElement('th');
+          th.textContent = day;
+          trHead.appendChild(th);
+      }
+      thead.appendChild(trHead);
+      table.appendChild(thead);
+
+      const tbody = document.createElement('tbody');
+      const firstDay = new Date(year, month, 1);
+      const lastDay = new Date(year, month + 1, 0);
+      let startDay = firstDay.getDay();
+      if (startDay === 0) startDay = 7;
+
+      let day = 1;
+      for (let i = 0; day <= lastDay.getDate(); i++) {
+          const tr = document.createElement('tr');
+          for (let j = 1; j <= 7; j++) {
+              const td = document.createElement('td');
+              if ((i === 0 && j < startDay) || day > lastDay.getDate()) {
+                  td.textContent = '';
+              } else {
+                  td.textContent = day;
+                  if (
+                    day === today &&
+                    year === now.getFullYear() &&
+                    month === now.getMonth()
+                  ) {
+                    td.classList.add('today');
+                  }
+                  day++;
+              }
+              tr.appendChild(td);
+          }
+          tbody.appendChild(tr);
+      }
+      table.appendChild(tbody);
+
+      container.appendChild(table);
+
+      document.body.appendChild(container);
+    </script>
+</body>
+</html>

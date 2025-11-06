@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Multiply table</title>
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8f9fa;
+      margin: 0;
+    }
+    #multiply-table {
+      max-width: 100vw;
+      overflow-x: auto;
+      background: #fff;
+      padding: 0px 40px 40px 40px;
+      margin: 20px 0px;
+      border-radius: 18px;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.10);
+      text-align: center;
+    }
+    #multiply-table h1 {
+      margin-bottom: 24px;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+    }
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      font-size: 1.5rem;
+    }
+    th, td {
+      border: 2px solid #b0b0b0;
+      width: 64px;
+      height: 64px;
+      text-align: center;
+      vertical-align: middle;
+      transition: background 0.2s;
+    }
+    th {
+      background: #e9ecef;
+      font-weight: bold;
+    }
+    tbody th {
+      background: #e9ecef;
+      font-weight: bold;
+    }
+    td {
+      background: #f6f6f6;
+    }
+    td:hover {
+      background: #d0ebff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    const size = 10;
+
+    const container = document.createElement('div');
+    container.id = 'multiply-table';
+
+    const header = document.createElement('h1');
+    header.textContent = "Multiply Table";
+    container.appendChild(header);
+
+    const table = document.createElement('table');
+
+    const thead = document.createElement('thead');
+    const headRow = document.createElement('tr');
+    headRow.appendChild(document.createElement('th'));
+
+    for (let i = 1; i <= size; i++) {
+      const th = document.createElement('th');
+      th.textContent = i;
+      headRow.appendChild(th)
+    }
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+    for (let i = 1; i <= size; i++) {
+      const row = document.createElement('tr');
+      const th = document.createElement('th');
+      th.textContent = i;
+      row.appendChild(th);
+      for (let j = 1; j <= size; j++) {
+        const td = document.createElement('td');
+        td.textContent = i * j;
+        row.appendChild(td);
+      }
+      tbody.appendChild(row);
+    }
+    table.appendChild(tbody);
+
+    container.appendChild(table);
+    document.body.appendChild(container);
+  </script>  
+</body>
+
+</html>

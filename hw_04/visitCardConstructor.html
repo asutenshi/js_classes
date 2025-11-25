@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+  <title>Визитка</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+      background: transparent url('./res/Image\ 2.png') 0% 0% no-repeat padding-box;
+    }
+
+    .app {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-gap: 16px;
+    }
+
+    .app__form {
+      background: white;
+      padding-left: 20px;
+      height: 100vh;
+    }
+
+    .app__result {
+      padding: 78px 65px;
+    }
+
+    .app_title {
+      font-size: 20px;
+      margin: 0 0 .5em;
+      color: #707070;
+    }
+
+    .visit-card {
+      width: 445px;
+      height: 268px;
+      background: white;
+      overflow: hidden;
+      box-shadow: 0px 6px 12px #00000029;
+    }
+
+    .visit-card__item--orgname {
+      text-align: center;
+      font-size: 10px;
+      margin-top: 22px;
+      margin-bottom: 32px;
+    }
+
+    .visit-card__item--fio {
+      text-align: center;
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      margin-left: 10px;
+      margin-right: 10px;
+    }
+
+    .visit-card__item--position {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 20px;
+      margin-left: 12px;
+      margin-right: 12px;
+    }
+
+    .visit-card__item--phone,
+    .visit-card__item--email,
+    .visit-card__item--address {
+      text-align: left;
+      font-size: 12px;
+      padding-left: 222px;
+      margin-bottom: 10px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field__label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+      color: #707070;
+    }
+
+    .field__control {
+      display: block;
+      width: 50%;
+      font-size: 14px;
+      border: 1px solid #AAAAAABF;
+      border-radius: 2px;
+      outline: none;
+    }
+
+    button[type="submit"] {
+      width: 126px;
+      height: 32px;
+      background-color: #3F88E8;
+      color: white;
+      border: none;
+      padding: 8px 26px 7px;
+      border-radius: 32px;
+      cursor: pointer;
+    }
+
+    .field__row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .field__row.phone_extra {
+      gap: 16px;
+    }
+
+    input[type="radio"] {
+      display: none;
+    }
+
+    .field__icon-align-btn,
+    .field__icon-font-size-btn {
+      width: 34px;
+      height: 22px;
+      border: 1px solid #AAAAAABF;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0;
+    }
+
+    input[type="radio"]:checked+.field__icon-align-btn,
+    input[type="radio"]:checked+.field__icon-font-size-btn {
+      background-color: #D9D9D9;
+    }
+
+    .field__icon-align-btn {
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+
+    .field__icon-font-size-btn {
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .field__align-btns,
+    .field__font-size-btns {
+      display: flex;
+    }
+
+    .field__color-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .field__icon-color-btn {
+      display: block;
+      border-radius: 50%;
+      height: 24px;
+      width: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .field__icon-color-btn::after {
+      content: '';
+      position: absolute;
+
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+
+      width: 10px;
+      height: 10px;
+
+      background-color: white;
+      border-radius: 50%;
+
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    input[type='radio']:checked+.field__icon-color-btn::after {
+      opacity: 1;
+    }
+
+    .field__checkbox-wrapper input[type="checkbox"] {
+      -webkit-appearance: none;
+      appearance: none;
+      
+      margin-right: 8px;
+      cursor: pointer;
+      width: 17px;
+      height: 17px;
+
+      border-radius: 2px;
+      background-color: #707070;
+      
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .field__checkbox-wrapper input[type="checkbox"]:checked {
+      background-color: #707070;
+    }
+
+    .field__checkbox-wrapper input[type="checkbox"]::after {
+      content: '';
+      width: 4px;
+      height: 8px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(0, -1px);
+      display: none;
+    }
+
+    .field__checkbox-wrapper input[type="checkbox"]:checked::after {
+      display: block;
+    }
+
+    .field__checkbox-wrapper {
+      display: flex;
+      align-items: center;
+    }
+
+    .field__checkbox-wrapper span {
+      cursor: pointer;
+      user-select: none;
+      font-size: 12px;
+      color: #707070;
+    }
+
+    .field__add-phone-btn {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      margin-top: 13px;
+      cursor: pointer;
+    }
+
+    .field__rem-phone-btn {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .plus-icon,
+    .rem-icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .plus-icon {
+      margin-right: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <div class="app__form">
+      <h1 class="app__title">Конструктор визиток</h1>
+      <form onsubmit=" return handleForm(this)">
+        <div class="field">
+          <label class="field__label">Наименование организации</label>
+
+          <input class="field__control" type="text" name="orgname" value="OOO 'Ориентир'">
+        </div>
+        <div class="field">
+          <label class="field__label">Фамилия, имя, отчество</label>
+
+          <div class="field__row">
+            <input class="field__control" type="text" name="fio" value="Фёдoров Иван Семенович">
+
+            <div class="field__align-btns">
+              <label>
+                <input type="radio" name="fio_align" value="left">
+                <span class="field__icon-align-btn">
+                  <img src="./res/Group 645.png" alt="align-left">
+                </span>
+              </label>
+
+              <label>
+                <input type="radio" name="fio_align" value="center" checked>
+                <span class="field__icon-align-btn">
+                  <img src="./res/Group 647.png" alt="align-center">
+                </span>
+              </label>
+
+              <label>
+                <input type="radio" name="fio_align" value="right">
+                <span class="field__icon-align-btn">
+                  <img src="./res/Group 649.png" alt="align-right">
+                </span>
+              </label>
+            </div>
+            <div class="field__font-size-btns">
+              <label>
+                <input type="radio" name="fio_font-size" value="24px">
+                <span class="field__icon-font-size-btn">24px</span>
+              </label>
+
+              <label>
+                <input type="radio" name="fio_font-size" value="26px" checked>
+                <span class="field__icon-font-size-btn">26px</span>
+              </label>
+
+              <label>
+                <input type="radio" name="fio_font-size" value="28px">
+                <span class="field__icon-font-size-btn">28px</span>
+              </label>
+            </div>
+          </div>
+          <div class="field__color-btns">
+            <label>
+              <input type="radio" name="fio-color" value="#202020" checked>
+              <span class="field__icon-color-btn" style="background-color: #202020;"></span>
+            </label>
+
+            <label>
+              <input type="radio" name="fio-color" value="#3F88E8">
+              <span class="field__icon-color-btn" style="background-color: #3F88E8;"></span>
+            </label>
+
+            <label>
+              <input type="radio" name="fio-color" value="#E83F56">
+              <span class="field__icon-color-btn" style="background-color: #E83F56;"></span>
+            </label>
+
+            <label>
+              <input type="radio" name="fio-color" value="#097A14">
+              <span class="field__icon-color-btn" style="background-color: #097A14;"></span>
+            </label>
+
+            <label>
+              <input type="radio" name="fio-color" value="#DCA40A">
+              <span class="field__icon-color-btn" style="background-color: #DCA40A;"></span>
+            </label>
+
+            <label>
+              <input type="radio" name="fio-color" value="#DC0AD5">
+              <span class="field__icon-color-btn" style="background-color: #DC0AD5;"></span>
+            </label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label">Должность</label>
+          <div class="field__row">
+            <input class="field__control" type="text" name="position" value="Менеджер по развитию">
+
+            <div class="field__align-btns">
+              <label>
+                <input type="radio" name="pos_align" value="left">
+                <span class="field__icon-align-btn">
+                  <img src="./res/Group 645.png" alt="align-left">
+                </span>
+              </label>
+
+              <label>
+                <input type="radio" name="pos_align" value="center" checked>
+                <span class="field__icon-align-btn">
+                  <img src="./res/Group 647.png" alt="align-center">
+                </span>
+              </label>
+
+              <label>
+                <input type="radio" name="pos_align" value="right">
+                <span class="field__icon-align-btn">
+                  <img src="./res/Group 649.png" alt="align-right">
+                </span>
+              </label>
+            </div>
+            <div class="field__font-size-btns">
+              <label>
+                <input type="radio" name="pos_font-size" value="14px">
+                <span class="field__icon-font-size-btn">14px</span>
+              </label>
+
+              <label>
+                <input type="radio" name="pos_font-size" value="16px" checked>
+                <span class="field__icon-font-size-btn">16px</span>
+              </label>
+
+              <label>
+                <input type="radio" name="pos_font-size" value="18px">
+                <span class="field__icon-font-size-btn">18px</span>
+              </label>
+            </div>
+          </div>
+          <div class="field__color-btns">
+            <label>
+              <input type="radio" name="pos-color" value="#474747" checked>
+              <span class="field__icon-color-btn" style="background-color: #474747;"></span>
+            </label>
+
+            <label>
+              <input type="radio" name="pos-color" value="#202020">
+              <span class="field__icon-color-btn" style="background-color: #202020;"></span>
+            </label>
+
+            <label>
+              <input type="radio" name="pos-color" value="#636363">
+              <span class="field__icon-color-btn" style="background-color: #636363;"></span>
+            </label>
+
+            <label>
+              <input type="radio" name="pos-color" value="#9E9E9E">
+              <span class="field__icon-color-btn" style="background-color: #9E9E9E;"></span>
+            </label>
+
+            <label>
+              <input type="radio" name="pos-color" value="#BBBBBB">
+              <span class="field__icon-color-btn" style="background-color: #BBBBBB;"></span>
+            </label>
+
+            <label>
+              <input type="radio" name="pos-color" value="#E3E3E3">
+              <span class="field__icon-color-btn" style="background-color: #E3E3E3;"></span>
+            </label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label">Телефон</label>
+
+          <input class="field__control" type="text" name="phone" value="8 (999) 123-45-67">
+
+          <div class="field__row phone_extra" style="display: none; margin-top: 8px;">
+            <input class="field__control" type="text" name="phone-extra" value="8 (999) 123-45-67">
+
+            <div class="field__rem-phone-btn" onclick="removeExtraPhone(this)">
+              <img src='./res/Group 384.png' alt='rem-icon' class="rem-icon">
+            </div>
+          </div>
+          <div class="field__add-phone-btn" onclick="showExtraPhone(this)">
+            <img src="./res/Group 416.png" alt="plus-icon" class="plus-icon">
+            Добавить еще один телефон
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label">E-mail</label>
+
+          <div class="field__row">
+            <input class="field__control" type="text" name="email" value="fedorov.is@orientir.org">
+
+            <label class="field__checkbox-wrapper">
+              <input type="checkbox" name="show-email" checked>
+              <span>Отображать</span>
+            </label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label">Адрес</label>
+
+          <div class="field__row">
+            <input class="field__control" type="text" name="address" value="Иркутск, Байкальская, 421, оф. 12">
+
+            <label class="field__checkbox-wrapper">
+              <input type="checkbox" name="show-address" checked>
+              <span>Отображать</span>
+            </label>
+          </div>
+        </div>
+        <div class="field">
+          <button type="submit">Применить</button>
+        </div>
+      </form>
+    </div>
+    <div class="app__result">
+      <div class="visit-card">
+        <div class="visit-card__item visit-card__item--orgname">
+          ООО'Ориентир'</div>
+        <div class="visit-card__item visit-card__item--fio">
+          ООО'Ориентир'</div>
+        <div class="visit-card__item visit-card__item--position">
+          ООО'Ориентир'</div>
+        <div class="visit-card__item visit-card__item--phone">
+          ООО'Ориентир'</div>
+        <div class="visit-card__item visit-card__item--email">
+          ООО'Ориентир'</div>
+        <div class="visit-card__item visit-card__item--address">
+          ООО'Ориентир'</div>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    function handleForm(frm) {
+      let app = frm.closest('.app');
+      let result = app.querySelector('.app__result');
+
+      let fields = [
+        'orgname',
+        'fio',
+        'position',
+        'address',
+        'email'
+      ];
+
+      fields.forEach(field => {
+        if (!frm[field]) return;
+        let r = result.querySelector('.visit-card__item--' + field);
+        if (r) {
+          r.textContent = frm[field].value;
+
+          if (field === 'fio') {
+            r.style.textAlign = frm['fio_align'].value;
+            r.style.fontSize = frm['fio_font-size'].value;
+            r.style.color = frm['fio-color'].value;
+          } else if (field === 'position') {
+            r.style.textAlign = frm['pos_align'].value;
+            r.style.fontSize = frm['pos_font-size'].value;
+            r.style.color = frm['pos-color'].value;
+          } else if (field === 'email') {
+            r.style.display = frm['show-email'].checked ? 'block' : 'none';
+          } else if (field === 'address') {
+            r.style.display = frm['show-address'].checked ? 'block' : 'none';
+          }
+        }
+      });
+
+      const phoneBlock = result.querySelector('.visit-card__item--phone');
+      const phone1 = frm.phone.value;
+      const phone2 = frm['phone-extra'].value;
+
+      const isExtraVisible = document.querySelector('.phone_extra').style.display !== 'none';
+
+      if (isExtraVisible && phone2) {
+        phoneBlock.innerHTML = `<div style="margin-bottom: 10px;">${phone1}</div><div>${phone2}</div>`;
+      } else {
+        phoneBlock.textContent = phone1;
+      }
+
+      return false;
+    }
+
+    function showExtraPhone(btn) {
+      document.querySelector('.phone_extra').style.display = 'flex';
+      btn.style.display = 'none'
+    }
+
+    function removeExtraPhone(btn) {
+      document.querySelector('.phone_extra').style.display = 'none';
+      document.querySelector('.field__add-phone-btn').style.display = 'inline-flex'
+    }
+  </script>
+</body>
+
+</html>

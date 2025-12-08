@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0px;
+            padding: 0px;
+            background-color: gainsboro;
+        }
+
+        .app {
+            max-width: 1160px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 0 auto;
+        }
+
+        .app__left {
+          background-color: #FFFFFF;
+          height: 100vh;
+          box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .left__row {
+          padding: 20px;
+          padding-bottom: 0px;
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+        }
+
+        .app__list {
+            display: grid;
+            grid-template-columns: 1fr;
+            list-style: none;
+            padding: 0;
+        }
+
+        .app__list li {
+            background: #f0f0f0;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        button[data-action="edit"],
+        button[data-action="delete"] {
+          padding: 6px;
+        }
+
+        .app__list li:nth-child(odd) {
+            background-color: #e0e0e0;
+        }
+
+        .high-priority-icon {
+            display: none;
+            color: orange;
+            font-weight: bold;
+        }
+
+        li.high-priority .high-priority-icon {
+            display: inline;
+        }
+
+        .description {
+            flex-grow: 1;
+        }
+
+        .checked .description {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        .app__form {
+            align-self: start;
+            background: #FFFFFF;
+            padding: 20px;
+            border: 1px solid #ccc;
+            position: static;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            display: none;
+            margin-top: 60px;
+        }
+
+        .app__form--visible {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .actions {
+            margin-bottom: 20px;
+        }
+        
+        button[data-action="newtask"] {
+          border-radius: 24px;
+          color: white;
+          background-color: #3F88E8;
+          border: none;
+          font-size: 14px;
+          padding: 8px 20px;
+        }
+
+        h2 {
+          color: #707070;
+          margin: 0;
+        }
+
+        h3 {
+          margin: 0;
+        }
+
+        button[data-action="cancelForm"] {
+          font-size: 14px;
+          color: #707070;
+          background-color: white;
+          border: 1px solid #707070;
+          padding: 8px 28px;
+          border-radius: 24px;
+          align-items: center;
+          text-align: center;
+        }
+
+        button[type="submit"] {
+          font-size: 14px;
+          color: #FFFFFF;
+          background-color: #3F88E8;
+          padding: 8px 28px;
+          border-radius: 24px;
+          align-items: center;
+          text-align: center;
+          appearance: none;
+          border: none;
+        }
+
+        input[type="checkbox"], button {
+          cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <div class="app__left">
+      <div class="left__row">
+        <h2>Список задач</h2>
+        <div class="actions">
+            <button type="button" data-action="newtask">Новая задача</button>
+        </div>
+      </div>
+  
+      <ul class="app__list">
+          <li hidden>
+              <input type="checkbox" class="done-checkbox">
+              <span class="high-priority-icon">⚡</span>
+              <span class="description">Шаблон задачи</span>
+              <button type="button" data-action="edit">✏️</button>
+              <button type="button" data-action="delete">️️🗑️</button>
+          </li>
+      </ul>
+    </div>
+
+    <form class="app__form">
+        <h3>Задача</h3>
+        <div>
+            <label>
+                Описание:
+                <input type="text" name="description" required>
+            </label>
+        </div>
+        <div>
+            <label>
+                <input type="checkbox" name="highPriority">
+                Высокий приоритет
+            </label>
+        </div>
+        <div style="margin-top: 10px;">
+            <button type="submit">Сохранить</button>
+            <button type="button" data-action="cancelForm">Отмена</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    const app = document.querySelector('.app');
+    const list = app.querySelector('.app__list');
+    const frm = app.querySelector('.app__form');
+    const newTaskBtn = app.querySelector('[data-action="newtask"]');
+    const cancelBtn = app.querySelector('[data-action="cancelForm"]');
+
+    let template = list.firstElementChild;
+    template.remove();
+    template.removeAttribute('hidden');
+
+    let editingItem = null;
+
+    const showForm = () => {
+        frm.classList.add('app__form--visible');
+    };
+
+    const hideForm = () => {
+        frm.classList.remove('app__form--visible');
+        frm.reset();
+        editingItem = null; 
+    };
+
+    newTaskBtn.addEventListener('click', () => {
+        editingItem = null;
+        frm.reset();
+        showForm();
+    });
+
+    cancelBtn.addEventListener('click', hideForm);
+
+    frm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const text = frm.description.value;
+        const isPriority = frm.highPriority.checked;
+
+        if (editingItem) {
+            editingItem.querySelector('.description').textContent = text;
+            
+            if (isPriority) {
+                editingItem.classList.add('high-priority');
+            } else {
+                editingItem.classList.remove('high-priority');
+            }
+            
+            editingItem = null;
+
+        } else {
+            let item = template.cloneNode(true);
+            
+            item.querySelector('.description').textContent = text;
+            
+            if (isPriority) {
+                item.classList.add('high-priority');
+            }
+
+            const delBtn = item.querySelector('[data-action="delete"]');
+            delBtn.addEventListener('click', () => {
+                item.remove();
+            });
+
+            const editBtn = item.querySelector('[data-action="edit"]');
+            editBtn.addEventListener('click', () => {
+                editingItem = item;
+                
+                frm.description.value = item.querySelector('.description').textContent;
+                frm.highPriority.checked = item.classList.contains('high-priority');
+                
+                showForm();
+            });
+
+            const doneCheckbox = item.querySelector('.done-checkbox');
+            doneCheckbox.addEventListener('change', (e) => {
+                item.classList.toggle('checked', e.target.checked);
+            });
+
+            list.append(item);
+        }
+
+        hideForm();
+    });
+
+</script>
+
+</body>
+</html>

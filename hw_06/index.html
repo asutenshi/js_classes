@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MineSweeper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="app__header">
+      <h1 class="header__title">MineSweeper</h1>
+      <div class="header__controls">
+        <div class="controls__stat-item">
+          <img src="./res/bomb.svg" alt="Mines" class="stat-icon"> 
+          <span class="mines-count">20</span>
+        </div>
+        <button class="controls__reset-btn">Restart</button>
+      </div>
+    </div>
+
+    <div class="app__board">
+    </div>
+
+    <div class="app__modal hidden">
+      <div class="modal__content">
+        <h2 class="content__message">Game is over</h2>
+        <button class="content__restart-btn">Play again</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
